@@ -1434,7 +1434,7 @@
                   class="env-btn is-active"
                   data-env="projects"
                 >
-                  ChatGPT / Claude Projects
+                  ChatGPT / Claude (чат)
                 </button>
                 <button type="button" class="env-btn" data-env="agents">
                   Cursor / Claude Code / Codex
@@ -1578,10 +1578,13 @@
                   class="place-tab is-active"
                   data-place="chatgpt"
                 >
-                  ChatGPT Projects
+                  ChatGPT
                 </button>
                 <button type="button" class="place-tab" data-place="claude">
-                  Claude Projects
+                  Claude
+                </button>
+                <button type="button" class="place-tab" data-place="codex">
+                  Codex
                 </button>
                 <button type="button" class="place-tab" data-place="cursor">
                   Cursor / Claude Code
@@ -1805,7 +1808,7 @@
                     <span class="proof-stat">MIT · Открытый код</span>
                   </div>
                   <p class="proof-body">
-                    <code>Claude Code</code>, <code>Cursor</code> и открытый
+                    <code>Codex</code>, <code>Claude Code</code>, <code>Cursor</code> и открытый
                     <code>DeepSeek Harness (dsh)</code> — это обвязки, а не
                     сами модели. Во многие современные харнессы можно
                     подставлять разные нейросети под задачу и бюджет.
@@ -1919,19 +1922,24 @@
 
         const PLACE_GUIDES = {
           chatgpt: [
-            "Открой ChatGPT → «Projects» → создай проект или открой текущий.",
-            "Нажми «Edit instructions» и вставь готовый базовый файл из вкладки «Готовый файл».",
-            "Отдельные справочники из оглавления прикрепи в «Project files», чтобы не раздувать корень.",
+            "Открой ChatGPT → «Настройки» (Settings) → «Персонализация» (Personalization) → «Пользовательские инструкции» (Custom instructions).",
+            "Вставь базовый файл правил из вкладки «Готовый файл» — держи его коротким, без узких деталей.",
+            "Справочники и шаблоны из оглавления прикрепляй отдельными файлами прямо в нужный чат, когда они реально нужны.",
           ],
           claude: [
-            "Открой Claude → «Projects» → создай или выбери проект под задачу.",
-            "В блок «Project instructions» вставь базовый файл (держи его в пределах 1 страницы).",
-            "Детали из оглавления загрузи в «Project knowledge» отдельными заметками или файлами.",
+            "Открой Claude → «Projects» (создай проект под задачу) или «Settings» → «Preferences» для общих правил.",
+            "Вставь базовый файл в «Project instructions» (держи его в пределах 1 страницы).",
+            "Детали и справочники из оглавления загрузи отдельно в «Project knowledge», чтобы не раздувать корень.",
+          ],
+          codex: [
+            "Положи готовый файл AGENTS.md в корень проекта (или в ~/.codex/AGENTS.md для общих правил во всех проектах).",
+            "Держи корень коротким — у Codex есть лимит 32 КБ (дальше текст обрезается), всё узкое вынеси в docs/ через оглавление.",
+            "Технические настройки (MCP, права, песочница) держи отдельно в config.toml, а под каждую задачу начинай чистый тред.",
           ],
           cursor: [
-            "В корне репозитория создай файл AGENTS.md (или CLAUDE.md для Claude Code) и вставь шаблон.",
-            "Узкие инструкции разложи по папке docs/ и ссылайся на них только в разделе «Оглавление».",
-            "Перед началом новой фичи или правки запускай свежую сессию агента, а не тяни длинный тред.",
+            "Создай в корне проекта файл AGENTS.md (для Claude Code — CLAUDE.md, либо свяжи их симлинком ln -s AGENTS.md CLAUDE.md).",
+            "Узкие правила разложи по папке docs/ (или .cursor/rules/ в Cursor) и ссылайся на них только в разделе «Оглавление».",
+            "Под каждую новую задачу или фичу запускай свежую сессию агента, а не тяни вчерашний диалог.",
           ],
         };
 
@@ -2533,8 +2541,8 @@ ${list}
           const verifyPrompt = buildVerifyPrompt();
           const envLabel =
             state.env === "agents"
-              ? "AGENTS.md / CLAUDE.md (Cursor, Claude Code, Codex)"
-              : "Project instructions (ChatGPT / Claude Projects)";
+              ? "AGENTS.md / CLAUDE.md (Codex, Cursor, Claude Code)"
+              : "Инструкции для ChatGPT / Claude";
           const statusTxt =
             m.words <= 250
               ? "Компактно · в норме ✓"
