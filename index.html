@@ -1,0 +1,2838 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ИИ-харнесс за 15 минут · Шпаргалка и конструктор правил</title>
+    <meta
+      name="description"
+      content="Шпаргалка, конструктор коротких правил харнесса и подтверждённые исследования IBM и Microsoft FreeHand. Настрой под себя или забери готовый шаблон."
+    />
+    <style>
+      @font-face {
+        font-family: "Onest";
+        src: url("assets/Onest.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: dark;
+        --bg: #000000;
+        --surface: #0b0e13;
+        --surface-2: #12161e;
+        --border: #1e242e;
+        --border-strong: #2f3847;
+        --hairline: #1b212b;
+        --accent: #fad54b;
+        --accent-soft: #fde68a;
+        --accent-ink: #0a0a0a;
+        --accent-surface: #151208;
+        --text: #f8fafc;
+        --text-2: #cbd5e1;
+        --text-muted: #8b98ab;
+        --danger: #dc2626;
+        --danger-stroke: #ef4444;
+        --danger-soft: #fca5a5;
+        --danger-bg: #1e0e12;
+        --font-sans: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 16px;
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+
+      button,
+      input,
+      textarea,
+      select {
+        font-family: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Sticky Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(0, 0, 0, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 58px;
+        padding-block: 8px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .brand-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        color: var(--text);
+        white-space: nowrap;
+      }
+
+      .brand-short {
+        display: none;
+      }
+
+      .brand-handle {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .mode-switch {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .mode-btn {
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 7px;
+        white-space: nowrap;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .mode-btn.is-active {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .header-progress {
+        height: 2px;
+        width: 100%;
+        background: var(--border);
+      }
+
+      .header-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        transition: width 0.25s ease;
+      }
+
+      /* Intro */
+      main.page-main {
+        padding-block: 36px 56px;
+      }
+
+      .intro {
+        margin-bottom: 24px;
+      }
+
+      .intro h1 {
+        margin: 0 0 8px;
+        font-size: clamp(26px, 4vw, 36px);
+        line-height: 1.12;
+        font-weight: 900;
+        letter-spacing: -0.025em;
+        color: var(--text);
+      }
+
+      .intro-sub {
+        margin: 0 0 16px;
+        font-size: 15.5px;
+        color: var(--text-2);
+      }
+
+      .template-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        font-size: 13px;
+      }
+
+      .template-label {
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .tpl-link {
+        border: 0;
+        background: transparent;
+        padding: 4px 8px;
+        border-radius: 6px;
+        color: var(--text-2);
+        font-size: 13px;
+        font-weight: 700;
+        transition:
+          color 0.15s ease,
+          background-color 0.15s ease;
+      }
+
+      .tpl-link:hover {
+        color: var(--text);
+        background: var(--surface);
+      }
+
+      .tpl-link.is-active {
+        color: var(--accent);
+        background: var(--accent-surface);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .tpl-link.reset-link {
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      /* 4-Step Progress Strip */
+      .stepper {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 20px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .stepper::-webkit-scrollbar {
+        display: none;
+      }
+
+      .step-tab {
+        position: relative;
+        border: 0;
+        background: transparent;
+        padding: 12px 12px 13px;
+        color: var(--text-muted);
+        font-size: 13.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-bottom: 2px solid transparent;
+        transition:
+          color 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      .step-tab:hover {
+        color: var(--text-2);
+      }
+
+      .step-tab.is-active {
+        color: var(--text);
+        border-bottom-color: var(--accent);
+      }
+
+      .step-tab .tab-num {
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .step-tab.is-active .tab-num {
+        color: var(--accent);
+      }
+
+      .step-tab .tab-check {
+        display: none;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .step-tab.is-done .tab-check {
+        display: inline;
+      }
+
+      /* Single Stage Surface */
+      .stage-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px;
+        min-width: 0;
+      }
+
+      .step-panel {
+        display: none;
+      }
+
+      .step-panel.is-active {
+        display: block;
+      }
+
+      .step-head {
+        margin-bottom: 22px;
+      }
+
+      .step-kicker {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+
+      .step-title {
+        margin: 0 0 6px;
+        font-size: clamp(20px, 2.8vw, 25px);
+        line-height: 1.22;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        color: var(--text);
+      }
+
+      .step-lead {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--text-muted);
+      }
+
+      .divider-section {
+        margin-top: 26px;
+        padding-top: 24px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .section-label {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .section-label h3 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-2);
+      }
+
+      .section-meta {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .section-meta.is-gold {
+        color: var(--accent);
+      }
+
+      /* Contrast chips */
+      .contrast-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        margin-bottom: 18px;
+        font-size: 13.5px;
+        font-weight: 700;
+      }
+
+      .chip-bad {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 7px;
+        background: var(--danger-bg);
+        color: var(--danger-soft);
+      }
+
+      .chip-bad .strike {
+        text-decoration: line-through;
+        text-decoration-color: var(--danger-stroke);
+      }
+
+      .chip-good {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 7px;
+        background: var(--accent-surface);
+        color: var(--accent);
+      }
+
+      /* Size Meter */
+      .size-meter {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+        padding: 12px 14px;
+        border-radius: 11px;
+        margin-bottom: 20px;
+        background: var(--accent-surface);
+        border: 1px solid rgba(250, 213, 75, 0.35);
+      }
+
+      .size-meter.is-warn {
+        background: var(--surface-2);
+        border-color: var(--border-strong);
+      }
+
+      .size-meter.is-over {
+        background: var(--danger-bg);
+        border-color: var(--danger-stroke);
+      }
+
+      .size-meter-main {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 12px;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .size-meter-badge {
+        font-size: 12.5px;
+        font-weight: 900;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+
+      .size-meter.is-warn .size-meter-badge {
+        color: var(--accent-soft);
+      }
+
+      .size-meter.is-over .size-meter-badge {
+        color: var(--danger-soft);
+      }
+
+      /* Environment Switch */
+      .env-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+        margin-bottom: 20px;
+      }
+
+      .env-switch {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 10px;
+        background: #040608;
+        border: 1px solid var(--border-strong);
+        gap: 2px;
+        flex-wrap: wrap;
+      }
+
+      .env-btn {
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 800;
+        padding: 7px 12px;
+        border-radius: 7px;
+        white-space: nowrap;
+      }
+
+      .env-btn.is-active {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      /* Form fields */
+      .stack-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .field-title {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-2);
+      }
+
+      .field-hint {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .input,
+      .textarea {
+        width: 100%;
+        background: #040608;
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        color: var(--text);
+        padding: 10px 13px;
+        font-size: 15px;
+        line-height: 1.45;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .textarea {
+        min-height: 62px;
+        overflow-y: hidden;
+        resize: none;
+      }
+
+      .input:focus,
+      .textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(250, 213, 75, 0.15);
+      }
+
+      .input::placeholder,
+      .textarea::placeholder {
+        color: #5b6778;
+      }
+
+      /* Editable item cards */
+      .item-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .item-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 9px;
+        background: #05070a;
+        border: 1px solid var(--border);
+        font-size: 14px;
+        color: var(--text);
+      }
+
+      .item-row.is-off {
+        opacity: 0.44;
+      }
+
+      .item-row-main {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        cursor: pointer;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .item-mark {
+        color: var(--accent);
+        font-weight: 900;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .item-mark.is-danger {
+        color: var(--danger-stroke);
+      }
+
+      .item-del {
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 16px;
+        line-height: 1;
+        padding: 2px 5px;
+        flex-shrink: 0;
+      }
+
+      .item-del:hover {
+        color: var(--danger-soft);
+      }
+
+      .inline-add {
+        display: flex;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .inline-add .input {
+        flex: 1 1 0%;
+        min-width: 0;
+        padding: 8px 11px;
+        font-size: 14px;
+      }
+
+      .route-add {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .route-add .input {
+        padding: 8px 11px;
+        font-size: 14px;
+      }
+
+      .route-text {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 8px;
+        min-width: 0;
+      }
+
+      .route-arrow {
+        color: var(--accent);
+        font-weight: 900;
+      }
+
+      .route-target {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--accent-soft);
+        word-break: break-word;
+      }
+
+      .btn-ghost {
+        padding: 8px 13px;
+        border-radius: 9px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-2);
+        color: var(--text-2);
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+
+      /* Checklist */
+      .check-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .check-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 11px 4px;
+        border-bottom: 1px solid var(--hairline);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .check-row:last-child {
+        border-bottom: 0;
+      }
+
+      .check-row input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 20px;
+        height: 20px;
+        margin: 2px 0 0;
+        border-radius: 6px;
+        border: 1.5px solid var(--border-strong);
+        background: #000000;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+
+      .check-row input[type="checkbox"]:checked {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .check-row input[type="checkbox"]:checked::after {
+        content: "✓";
+        color: var(--accent-ink);
+        font-size: 13px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .check-label {
+        font-size: 15px;
+        color: var(--text-2);
+      }
+
+      .check-row.is-checked .check-label {
+        color: var(--text);
+      }
+
+      /* Prompt Preview Box */
+      .prompt-box {
+        background: #05070a;
+        border: 1px solid var(--border-strong);
+        border-radius: 11px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .prompt-pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.52;
+        color: var(--text-2);
+      }
+
+      .prompt-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .inline-toast {
+        font-size: 12.5px;
+        font-weight: 800;
+        color: var(--accent);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .inline-toast.is-visible {
+        opacity: 1;
+      }
+
+      /* Where to paste tabs */
+      .place-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .place-tab {
+        padding: 7px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: #040608;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .place-tab.is-active {
+        background: var(--accent-surface);
+        border-color: rgba(250, 213, 75, 0.55);
+        color: var(--accent);
+      }
+
+      .place-card {
+        background: #05070a;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 14px 16px;
+      }
+
+      .place-card ol {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+        color: var(--text-2);
+      }
+
+      .place-card li + li {
+        margin-top: 6px;
+      }
+
+      /* Step 4: Architecture + Proof Cards */
+      .formula-banner {
+        padding: 13px 15px;
+        border-radius: 11px;
+        background: var(--accent-surface);
+        border: 1px solid rgba(250, 213, 75, 0.4);
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 16px;
+      }
+
+      .formula-banner strong {
+        color: var(--accent);
+      }
+
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .pillar-card {
+        background: #05070a;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 13px 14px;
+      }
+
+      .pillar-idx {
+        font-size: 11.5px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        margin-bottom: 3px;
+      }
+
+      .pillar-title {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+
+      .pillar-desc {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.42;
+      }
+
+      .proof-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .proof-card {
+        background: #05070a;
+        border: 1px solid var(--border-strong);
+        border-radius: 12px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .proof-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .proof-title {
+        font-size: 15px;
+        font-weight: 900;
+        color: var(--text);
+      }
+
+      .proof-stat {
+        padding: 3px 9px;
+        border-radius: 6px;
+        background: var(--accent-surface);
+        border: 1px solid rgba(250, 213, 75, 0.38);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .proof-body {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--text-2);
+      }
+
+      .proof-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .proof-links a {
+        color: var(--accent);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(250, 213, 75, 0.38);
+        padding-bottom: 1px;
+      }
+
+      .proof-links a:hover {
+        border-bottom-color: var(--accent);
+      }
+
+      .dm-box {
+        background: var(--surface-2);
+        border: 1px solid var(--border-strong);
+        border-left: 3px solid var(--accent);
+        border-radius: 11px;
+        padding: 15px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .dm-box p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--text-2);
+        max-width: 500px;
+      }
+
+      /* Step Footer */
+      .step-footer {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--hairline);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .step-counter {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .btn-primary {
+        padding: 11px 18px;
+        border-radius: 10px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 14px;
+        font-weight: 900;
+        white-space: nowrap;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn-secondary {
+        padding: 10px 15px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-2);
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent);
+      }
+
+      /* Mode 2: Output Sheet */
+      .output-view {
+        display: none;
+      }
+
+      .output-view.is-active {
+        display: block;
+      }
+
+      .constructor-view.is-hidden {
+        display: none;
+      }
+
+      .doc-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+        margin-bottom: 18px;
+      }
+
+      .doc-btns {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .doc-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+      }
+
+      .doc-btns .btn-primary,
+      .doc-btns .btn-secondary {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .copy-toast {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--accent);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .copy-toast.is-visible {
+        opacity: 1;
+      }
+
+      .doc-sheet {
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-top: 4px solid var(--accent);
+        border-radius: 14px;
+        padding: 32px;
+      }
+
+      .doc-header {
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--hairline);
+        margin-bottom: 20px;
+      }
+
+      .doc-eyebrow {
+        font-size: 11.5px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+
+      .doc-title {
+        margin: 0 0 8px;
+        font-size: clamp(21px, 3vw, 27px);
+        line-height: 1.18;
+        font-weight: 900;
+        color: var(--text);
+      }
+
+      .doc-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        font-size: 13.5px;
+        color: var(--text-2);
+      }
+
+      .doc-section {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .doc-section:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .doc-section h3 {
+        margin: 0 0 10px;
+        font-size: 12.5px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .doc-code {
+        margin: 0;
+        background: #040608;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 15px 16px;
+        font-family: var(--font-mono);
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--text);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .doc-section p,
+      .doc-section ul {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.52;
+        color: var(--text-2);
+      }
+
+      .doc-section ul {
+        padding-left: 18px;
+      }
+
+      .doc-section li + li {
+        margin-top: 5px;
+      }
+
+      .site-footer {
+        padding-block: 24px 40px;
+        border-top: 1px solid var(--hairline);
+        color: var(--text-muted);
+        font-size: 12.5px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      /* Responsive (Instagram DM mobile 390px) */
+      @media (max-width: 720px) {
+        .container {
+          padding: 0 14px;
+        }
+        .brand-handle {
+          display: none;
+        }
+        .brand-name {
+          font-size: 13px;
+        }
+        .mode-btn {
+          font-size: 12px;
+          padding: 5px 9px;
+        }
+        main.page-main {
+          padding-block: 24px 44px;
+        }
+        .stage-card,
+        .doc-sheet {
+          padding: 20px 16px;
+        }
+        .pillars-grid,
+        .route-add {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .input,
+        .textarea,
+        select {
+          font-size: 16px;
+        }
+        .step-footer {
+          flex-wrap: wrap;
+          gap: 10px 12px;
+        }
+        .step-footer .btn-primary,
+        .step-footer .btn-secondary {
+          min-height: 44px;
+        }
+        .step-counter {
+          order: 3;
+          width: 100%;
+          text-align: center;
+          padding-top: 2px;
+        }
+        .doc-right {
+          margin-left: 0;
+          width: 100%;
+          justify-content: space-between;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .brand-full {
+          display: none;
+        }
+        .brand-short {
+          display: inline;
+        }
+      }
+
+      /* Print / Save PDF — Clean 1-page A4 sheet */
+      @media print {
+        @page {
+          size: A4;
+          margin: 11mm;
+        }
+        html,
+        body {
+          background: #ffffff !important;
+          color: #0a0a0a !important;
+          font-size: 11px !important;
+        }
+        .site-header,
+        .intro,
+        .constructor-view,
+        .doc-actions,
+        .site-footer,
+        .no-print {
+          display: none !important;
+        }
+        .output-view {
+          display: block !important;
+        }
+        main.page-main {
+          padding-block: 0 !important;
+        }
+        .container {
+          max-width: 100% !important;
+          padding: 0 !important;
+        }
+        .doc-sheet {
+          background: #ffffff !important;
+          border: 1.5px solid #0a0a0a !important;
+          border-top: 6px solid #fad54b !important;
+          padding: 16px !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .doc-eyebrow {
+          color: #0a0a0a !important;
+          background: #fad54b !important;
+          display: inline-block;
+          padding: 2px 7px;
+          border-radius: 4px;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .doc-title {
+          color: #0a0a0a !important;
+          font-size: 18px !important;
+        }
+        .doc-meta,
+        .doc-section p,
+        .doc-section ul {
+          color: #1e293b !important;
+          font-size: 10.5px !important;
+          line-height: 1.38 !important;
+        }
+        .doc-code {
+          background: #f8fafc !important;
+          border-color: #cbd5e1 !important;
+          color: #0a0a0a !important;
+          font-size: 10px !important;
+          line-height: 1.35 !important;
+          padding: 10px !important;
+        }
+        .doc-section {
+          padding: 10px 0 !important;
+          border-bottom-color: #cbd5e1 !important;
+          break-inside: avoid;
+        }
+        .doc-section h3 {
+          color: #0a0a0a !important;
+          margin-bottom: 5px !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name brand-full">Шпаргалка по харнессу</span>
+          <span class="brand-name brand-short">Харнесс</span>
+          <span class="brand-handle">@artemh_ai</span>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="Режим просмотра">
+          <button
+            type="button"
+            class="mode-btn is-active"
+            id="mode-constructor"
+            role="tab"
+            aria-selected="true"
+          >
+            Собрать файл
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            id="mode-output"
+            role="tab"
+            aria-selected="false"
+          >
+            Готовый файл
+          </button>
+        </div>
+      </div>
+      <div class="header-progress">
+        <div class="header-progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <section class="intro">
+        <h1>ИИ-харнесс за 15 минут</h1>
+        <p class="intro-sub">
+          Шпаргалка, конструктор коротких правил и проверенные исследования.
+          Настрой под себя или сразу забери готовый шаблон.
+        </p>
+        <div class="template-row">
+          <span class="template-label">Шаблон:</span>
+          <button type="button" class="tpl-link is-active" data-preset="business">
+            Бизнес и задачи
+          </button>
+          <button type="button" class="tpl-link" data-preset="content">
+            Контент и посты
+          </button>
+          <button type="button" class="tpl-link" data-preset="vibecode">
+            Вайбкодинг
+          </button>
+          <button type="button" class="tpl-link reset-link" data-preset="empty">
+            С нуля
+          </button>
+        </div>
+      </section>
+
+      <!-- MODE 1: CONSTRUCTOR -->
+      <section class="constructor-view" id="constructor-view">
+        <nav class="stepper" aria-label="Шаги настройки">
+          <button type="button" class="step-tab is-active" data-step="1">
+            <span class="tab-num">01</span> Корень
+            <span class="tab-check">✓</span>
+          </button>
+          <button type="button" class="step-tab" data-step="2">
+            <span class="tab-num">02</span> Гигиена
+            <span class="tab-check">✓</span>
+          </button>
+          <button type="button" class="step-tab" data-step="3">
+            <span class="tab-num">03</span> Проверка
+            <span class="tab-check">✓</span>
+          </button>
+          <button type="button" class="step-tab" data-step="4">
+            <span class="tab-num">04</span> База и ссылки
+            <span class="tab-check">✓</span>
+          </button>
+        </nav>
+
+        <div class="stage-card">
+          <!-- STEP 01 -->
+          <div class="step-panel is-active" data-panel="1">
+            <div class="step-head">
+              <div class="step-kicker">Правило 01 · Короткий корень + оглавление</div>
+              <h2 class="step-title">
+                Собери базовый файл не длиннее одной страницы
+              </h2>
+              <p class="step-lead">
+                Оставь в корне только то, что нужно в каждом запросе. Детали
+                под конкретные задачи вынеси в отдельные файлы и дай на них
+                ссылку через оглавление.
+              </p>
+            </div>
+
+            <div class="contrast-line">
+              <span class="chip-bad"
+                ><span class="strike">Простыня на 1500 строк</span> ✕</span
+              >
+              <span style="color: var(--accent)">→</span>
+              <span class="chip-good">Короткий корень + оглавление ✓</span>
+            </div>
+
+            <div class="size-meter" id="size-meter">
+              <div class="size-meter-main tabular">
+                <span id="size-words">Слов: 0</span>
+                <span id="size-lines">~0 строк</span>
+                <span id="size-tokens">~0 токенов</span>
+              </div>
+              <span class="size-meter-badge" id="size-badge"
+                >Компактно · в норме ✓</span
+              >
+            </div>
+
+            <div class="env-row">
+              <span class="field-title">Куда ставишь:</span>
+              <div class="env-switch" role="group" aria-label="Среда работы">
+                <button
+                  type="button"
+                  class="env-btn is-active"
+                  data-env="projects"
+                >
+                  ChatGPT / Claude Projects
+                </button>
+                <button type="button" class="env-btn" data-env="agents">
+                  Cursor / Claude Code / Codex
+                </button>
+              </div>
+            </div>
+
+            <div class="stack-fields">
+              <label class="field">
+                <span class="field-title">Название проекта или рабочего пространства</span>
+                <input
+                  type="text"
+                  class="input"
+                  id="project-name"
+                  placeholder="Например: Операционка студии или Личный ассистент"
+                />
+              </label>
+
+              <label class="field">
+                <span class="field-title">Кто я и какая задача (3–5 строк)</span>
+                <textarea
+                  class="textarea"
+                  id="role-context"
+                  placeholder="Роль, бизнес/продукт, аудитория и главная цель запросов"
+                ></textarea>
+              </label>
+
+              <label class="field">
+                <span class="field-title">Стиль и формат ответа (3–5 строк)</span>
+                <textarea
+                  class="textarea"
+                  id="style-rules"
+                  placeholder="Тон речи, длина ответа, структура, чего избегать"
+                ></textarea>
+              </label>
+            </div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Жёсткие запреты (3–5 правил)</h3>
+                <span class="section-meta tabular" id="guardrails-count"
+                  >0 активных</span
+                >
+              </div>
+              <div class="item-list" id="guardrails-list"></div>
+              <div class="inline-add">
+                <input
+                  type="text"
+                  class="input"
+                  id="guardrail-input"
+                  placeholder="+ добавить запрет (например: не выдумывай цифры)"
+                />
+                <button type="button" class="btn-ghost" id="guardrail-add">
+                  Добавить
+                </button>
+              </div>
+            </div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Оглавление модулей</h3>
+                <span class="section-meta"
+                  >детали отдельно от корня</span
+                >
+              </div>
+              <div class="item-list" id="routes-list"></div>
+              <div class="route-add">
+                <input
+                  type="text"
+                  class="input"
+                  id="route-topic-input"
+                  placeholder="Если задача про..."
+                />
+                <input
+                  type="text"
+                  class="input"
+                  id="route-file-input"
+                  placeholder="читай файл / заметку..."
+                />
+                <button type="button" class="btn-ghost" id="route-add">
+                  Добавить
+                </button>
+              </div>
+            </div>
+
+            <div class="step-footer">
+              <span></span>
+              <span class="step-counter tabular">Шаг 1 из 4</span>
+              <button type="button" class="btn-primary" data-goto="2">
+                Дальше: Шаг 02 →
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 02 -->
+          <div class="step-panel" data-panel="2">
+            <div class="step-head">
+              <div class="step-kicker">Правила 02 и 03 · Гигиена и чистые чаты</div>
+              <h2 class="step-title">
+                Регулярно чисти старое и не тяни вчерашний чат
+              </h2>
+              <p class="step-lead">
+                Инструкции стареют и начинают противоречить друг другу, а длинная
+                переписка забивает контекстное окно мусором и роняет точность.
+              </p>
+            </div>
+
+            <div class="section-label">
+              <h3>Чек-лист гигиены (раз в месяц)</h3>
+              <span class="section-meta tabular" id="hygiene-counter"
+                >0 из 5</span
+              >
+            </div>
+            <div class="check-list" id="hygiene-list"></div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Правило 03 · Протокол перехода в новый чат</h3>
+                <span class="section-meta">1 задача = 1 чистый чат</span>
+              </div>
+              <div class="prompt-box">
+                <pre class="prompt-pre" id="handoff-prompt"></pre>
+                <div class="prompt-actions">
+                  <button type="button" class="btn-ghost" id="copy-handoff-btn">
+                    Скопировать промпт передачи
+                  </button>
+                  <span class="inline-toast" id="handoff-toast"
+                    >Скопировано ✓</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Куда положить готовый файл за 2 минуты</h3>
+              </div>
+              <div class="place-tabs" role="tablist" aria-label="Среда установки">
+                <button
+                  type="button"
+                  class="place-tab is-active"
+                  data-place="chatgpt"
+                >
+                  ChatGPT Projects
+                </button>
+                <button type="button" class="place-tab" data-place="claude">
+                  Claude Projects
+                </button>
+                <button type="button" class="place-tab" data-place="cursor">
+                  Cursor / Claude Code
+                </button>
+              </div>
+              <div class="place-card" id="place-card"></div>
+            </div>
+
+            <div class="step-footer">
+              <button type="button" class="btn-secondary" data-goto="1">
+                ← Назад
+              </button>
+              <span class="step-counter tabular">Шаг 2 из 4</span>
+              <button type="button" class="btn-primary" data-goto="3">
+                Дальше: Шаг 03 →
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 03 -->
+          <div class="step-panel" data-panel="3">
+            <div class="step-head">
+              <div class="step-kicker">Правило 04 · Проверка процессом</div>
+              <h2 class="step-title">
+                Замени «проверь внимательно» на чёткий шаг сверки
+              </h2>
+              <p class="step-lead">
+                Просьба «будь внимательнее» почти не работает. Выноси проверку в
+                отдельный проход по 3–5 конкретным критериям.
+              </p>
+            </div>
+
+            <div class="contrast-line">
+              <span class="chip-bad"
+                ><span class="strike">«Проверь внимательно»</span> ✕</span
+              >
+              <span style="color: var(--accent)">→</span>
+              <span class="chip-good">Отдельный шаг сверки по чек-листу ✓</span>
+            </div>
+
+            <div class="section-label">
+              <h3>Критерии финальной проверки</h3>
+              <span class="section-meta tabular" id="verify-count"
+                >0 активных</span
+              >
+            </div>
+            <div class="item-list" id="verify-list"></div>
+            <div class="inline-add">
+              <input
+                type="text"
+                class="input"
+                id="verify-input"
+                placeholder="+ добавить критерий проверки"
+              />
+              <button type="button" class="btn-ghost" id="verify-add">
+                Добавить
+              </button>
+            </div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Готовый промпт второго прохода</h3>
+                <span class="section-meta">собирается из пунктов выше</span>
+              </div>
+              <div class="prompt-box">
+                <pre class="prompt-pre" id="verify-prompt"></pre>
+                <div class="prompt-actions">
+                  <button type="button" class="btn-ghost" id="copy-verify-btn">
+                    Скопировать промпт сверки
+                  </button>
+                  <span class="inline-toast" id="verify-toast"
+                    >Скопировано ✓</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="step-footer">
+              <button type="button" class="btn-secondary" data-goto="2">
+                ← Назад
+              </button>
+              <span class="step-counter tabular">Шаг 3 из 4</span>
+              <button type="button" class="btn-primary" data-goto="4">
+                Дальше: Шаг 04 →
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 04 -->
+          <div class="step-panel" data-panel="4">
+            <div class="step-head">
+              <div class="step-kicker">База и ссылки · Декабрь 2026</div>
+              <h2 class="step-title">
+                Из чего состоит харнесс и исследования из ролика
+              </h2>
+              <p class="step-lead">
+                Модель — только движок. Рабочим инструментом её делают четыре
+                элемента обвязки вокруг неё.
+              </p>
+            </div>
+
+            <div class="formula-banner">
+              Результат = <strong>Модель</strong> (движок) +
+              <strong>Харнесс</strong> (обвязка)
+            </div>
+
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <div class="pillar-idx">01</div>
+                <div class="pillar-title">Контекст и правила</div>
+                <div class="pillar-desc">
+                  Короткий корень: роль, формат ответа, запреты и оглавление
+                  отдельных файлов.
+                </div>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-idx">02</div>
+                <div class="pillar-title">Инструменты</div>
+                <div class="pillar-desc">
+                  Только нужные действия (файлы, поиск, терминал, CRM) без каши
+                  из десятков лишних API.
+                </div>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-idx">03</div>
+                <div class="pillar-title">Память</div>
+                <div class="pillar-desc">
+                  Чистые чаты под новые задачи и краткая выжимка вместо
+                  раздутой истории диалога.
+                </div>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-idx">04</div>
+                <div class="pillar-title">Проверка</div>
+                <div class="pillar-desc">
+                  Отдельный проход сверки, чек-лист критериев или автотест перед
+                  тем, как отдать результат.
+                </div>
+              </div>
+            </div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Подтверждённые исследования и источники</h3>
+              </div>
+
+              <div class="proof-list">
+                <article class="proof-card">
+                  <div class="proof-head">
+                    <span class="proof-title"
+                      >IBM Research · CUGA / VAKRA</span
+                    >
+                    <span class="proof-stat">19% → 52,8% (почти ×3)</span>
+                  </div>
+                  <p class="proof-body">
+                    На фиксированной модели <code>GPT-OSS-120B</code> оптимизация
+                    трёх настроек обвязки (нативный вызов инструментов, фильтр
+                    списка инструментов и пайплайн финального ответа) подняла
+                    точность на сложных многошаговых задачах с 19% до 52,8% — не
+                    меняя саму модель.
+                  </p>
+                  <div class="proof-links">
+                    <a
+                      href="https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Статья на Hugging Face ↗</a
+                    >
+                    <a
+                      href="https://huggingface.co/datasets/ibm-research/VAKRA"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Датасет VAKRA ↗</a
+                    >
+                  </div>
+                </article>
+
+                <article class="proof-card">
+                  <div class="proof-head">
+                    <span class="proof-title"
+                      >Microsoft Research · FreeHand (arXiv:2612.02442)</span
+                    >
+                    <span class="proof-stat">−45–49% цены · +17–62% быстрее</span>
+                  </div>
+                  <p class="proof-body">
+                    Убрали длинные пошаговые системные инструкции, десятки
+                    зашитых команд и принудительное автосжатие памяти; оставили
+                    описание среды (~200 слов), один универсальный инструмент
+                    (<code>bash</code>) и самоуправляемую память со счётчиком
+                    цены. Точность выше (+5,1), скорость выше на 17–62%,
+                    стоимость ниже на 45–49%.
+                  </p>
+                  <div class="proof-links">
+                    <a
+                      href="https://arxiv.org/abs/2612.02442"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >arXiv:2612.02442 ↗</a
+                    >
+                    <a
+                      href="https://microsoft.github.io/FreeHand/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Страница проекта ↗</a
+                    >
+                    <a
+                      href="https://github.com/microsoft/FreeHand"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub FreeHand ↗</a
+                    >
+                  </div>
+                </article>
+
+                <article class="proof-card">
+                  <div class="proof-head">
+                    <span class="proof-title"
+                      >Модульные обвязки (модель отдельно, харнесс
+                      отдельно)</span
+                    >
+                    <span class="proof-stat">MIT · Открытый код</span>
+                  </div>
+                  <p class="proof-body">
+                    <code>Claude Code</code>, <code>Cursor</code> и открытый
+                    <code>DeepSeek Harness (dsh)</code> — это обвязки, а не
+                    сами модели. Во многие современные харнессы можно
+                    подставлять разные нейросети под задачу и бюджет.
+                  </p>
+                  <div class="proof-links">
+                    <a
+                      href="https://github.com/deepseek-ai/deepseek-harness"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >DeepSeek Harness на GitHub ↗</a
+                    >
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="divider-section">
+              <div class="dm-box">
+                <p>
+                  Нужен разбор под твою конкретную задачу — бизнес, контент или
+                  вайбкодинг? Напиши в директ <strong>@artemh_ai</strong>, в чём
+                  сейчас буксует ИИ.
+                </p>
+                <a
+                  href="https://www.instagram.com/artemh_ai/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-secondary"
+                  >Написать в Директ ↗</a
+                >
+              </div>
+            </div>
+
+            <div class="step-footer">
+              <button type="button" class="btn-secondary" data-goto="3">
+                ← Назад
+              </button>
+              <span class="step-counter tabular">Шаг 4 из 4</span>
+              <button type="button" class="btn-primary" id="open-output-btn">
+                Открыть готовый файл →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 2: READY FILE & PRINTABLE CHEAT SHEET -->
+      <section class="output-view" id="output-view">
+        <div class="doc-actions no-print">
+          <div class="doc-btns">
+            <button type="button" class="btn-primary" id="btn-copy-file">
+              Скопировать файл
+            </button>
+            <button type="button" class="btn-secondary" id="btn-download-md">
+              Скачать .md
+            </button>
+            <button type="button" class="btn-secondary" id="btn-print">
+              Сохранить PDF
+            </button>
+            <button type="button" class="btn-secondary" id="btn-back-edit">
+              ← Изменить
+            </button>
+          </div>
+          <div class="doc-right">
+            <span class="copy-toast" id="copy-toast">Скопировано ✓</span>
+            <button type="button" class="tpl-link reset-link" id="btn-reset">
+              Сбросить
+            </button>
+          </div>
+        </div>
+
+        <div class="env-row no-print">
+          <span class="field-title">Формат готового файла:</span>
+          <div class="env-switch" role="group" aria-label="Формат экспорта">
+            <button
+              type="button"
+              class="env-btn is-active"
+              data-env-out="projects"
+            >
+              ChatGPT / Claude Projects
+            </button>
+            <button type="button" class="env-btn" data-env-out="agents">
+              Cursor / Claude Code / Codex
+            </button>
+          </div>
+        </div>
+
+        <article class="doc-sheet" id="doc-sheet"></article>
+      </section>
+    </main>
+
+    <footer class="container site-footer">
+      <span>@artemh_ai · Шпаргалка по ИИ-харнессу</span>
+      <span>Настройки сохраняются только локально в браузере.</span>
+    </footer>
+
+    <script>
+      (() => {
+        const STORAGE_KEY = "artemh_harness_guide_v1";
+
+        const HYGIENE_ITEMS = [
+          "Выкинуть правила, которые уже устарели или противоречат друг другу",
+          "После случайной ошибки не дописывать новый абзац — сократить или переформулировать старое правило",
+          "Проверить объём корня: всё длиннее 1 страницы вынести в отдельные заметки/файлы",
+          "Отключить лишние инструменты и интеграции, которыми не пользуешься в задаче",
+          "Открывать новый чистый чат под каждую новую задачу, не тянуть вчерашнюю переписку",
+        ];
+
+        const HANDOFF_PROMPT =
+          "Собери короткую выжимку этой сессии в 5–7 строк: что решили, что уже сделано, какие файлы и цифры зафиксированы и какой следующий шаг. Без воды — чтобы я перенёс это в новый чистый чат.";
+
+        const PLACE_GUIDES = {
+          chatgpt: [
+            "Открой ChatGPT → «Projects» → создай проект или открой текущий.",
+            "Нажми «Edit instructions» и вставь готовый базовый файл из вкладки «Готовый файл».",
+            "Отдельные справочники из оглавления прикрепи в «Project files», чтобы не раздувать корень.",
+          ],
+          claude: [
+            "Открой Claude → «Projects» → создай или выбери проект под задачу.",
+            "В блок «Project instructions» вставь базовый файл (держи его в пределах 1 страницы).",
+            "Детали из оглавления загрузи в «Project knowledge» отдельными заметками или файлами.",
+          ],
+          cursor: [
+            "В корне репозитория создай файл AGENTS.md (или CLAUDE.md для Claude Code) и вставь шаблон.",
+            "Узкие инструкции разложи по папке docs/ и ссылайся на них только в разделе «Оглавление».",
+            "Перед началом новой фичи или правки запускай свежую сессию агента, а не тяни длинный тред.",
+          ],
+        };
+
+        const PRESETS = {
+          business: {
+            presetId: "business",
+            env: "projects",
+            projectName: "Рабочий ассистент для бизнеса",
+            roleContext:
+              "Я предприниматель / руководитель небольшой команды. Помогаешь разбирать входящие заявки, готовить коммерческие предложения, письма клиентам, регламенты и таблицы без канцелярита.",
+            styleRules:
+              "Пиши коротко и по делу на русском. Сначала суть и вывод в 1–2 фразах, затем список действий или готовый черновик. Без воды, вводных штампов и лишней теории.",
+            guardrails: [
+              {
+                text: "Не выдумывать цифры, цены, сроки, кейсы и ссылки — недостающее отмечать как [уточнить]",
+                on: true,
+              },
+              {
+                text: "Если в задаче не хватает вводных, сначала задать 2–3 коротких вопроса, потом делать",
+                on: true,
+              },
+              {
+                text: "Не обещать клиенту скидки, возвраты и нестандартные условия без прямого подтверждения",
+                on: true,
+              },
+              {
+                text: "Не переписывать готовые условия договора своими словами без пометки риска",
+                on: true,
+              },
+            ],
+            routes: [
+              {
+                topic: "клиент, КП или переписка",
+                target: "notes/sales-tone-and-prices.md",
+                on: true,
+              },
+              {
+                topic: "финансы, смета или отчёт",
+                target: "notes/metrics-glossary.md",
+                on: true,
+              },
+              {
+                topic: "регламент или наём в команду",
+                target: "notes/team-sop-format.md",
+                on: true,
+              },
+            ],
+            hygiene: [false, false, false, false, false],
+            verifyChecks: [
+              {
+                text: "Все цифры, цены, даты и имена взяты строго из моих вводных (без домыслов)",
+                on: true,
+              },
+              {
+                text: "Ответ укладывается в нужный формат и не содержит канцелярита или воды",
+                on: true,
+              },
+              {
+                text: "Нет несогласованных обещаний по срокам, скидкам или условиям",
+                on: true,
+              },
+              {
+                text: "Недостающие данные явно помечены списком вопросов ко мне",
+                on: true,
+              },
+            ],
+          },
+
+          content: {
+            presetId: "content",
+            env: "projects",
+            projectName: "Контент и посты без воды",
+            roleContext:
+              "Я эксперт-практик, веду блог и короткие ролики. Помогаешь превращать сырые заметки, разборы и кейсы в сценарии Reels, посты и рассылки для предпринимателей и практиков.",
+            styleRules:
+              "Живой разговорный русский, прямой на равных, без инфобиз-пафоса и общих фраз вроде «в современном мире». Короткие фразы, конкретные примеры и числа вместо абстракций.",
+            guardrails: [
+              {
+                text: "Не придумывать личные истории, кейсы клиентов и непроверенную статистику",
+                on: true,
+              },
+              {
+                text: "Не использовать шаблонные вступления («Всем привет», «В эпоху ИИ»)",
+                on: true,
+              },
+              {
+                text: "Сохранять авторскую позицию и факты без сглаживания в «нейтральный текст»",
+                on: true,
+              },
+            ],
+            routes: [
+              {
+                topic: "сценарий Reels или Shorts",
+                target: "docs/reels-structure.md",
+                on: true,
+              },
+              {
+                topic: "пост в Telegram или карусель",
+                target: "docs/post-formats.md",
+                on: true,
+              },
+              {
+                topic: "позиционирование и аудитория",
+                target: "docs/audience-profile.md",
+                on: true,
+              },
+            ],
+            hygiene: [false, false, false, false, false],
+            verifyChecks: [
+              {
+                text: "Первая строка бьёт в конкретную боль или цифру без разгона",
+                on: true,
+              },
+              {
+                text: "В тексте нет выдуманных фактов, цифр и штампованных фраз",
+                on: true,
+              },
+              {
+                text: "Соблюдён лимит объёма и чётко сформулирован следующий шаг / CTA",
+                on: true,
+              },
+            ],
+          },
+
+          vibecode: {
+            presetId: "vibecode",
+            env: "agents",
+            projectName: "Проект с ИИ-агентом (вайбкодинг)",
+            roleContext:
+              "Рабочее правило для агентных редакторов (Cursor, Claude Code, Codex). Задача — вносить точечные, обратимые изменения в существующую кодовую базу без поломки соседних модулей.",
+            styleRules:
+              "Отвечай кратко: что проверил, что изменил, чем подтвердил. Сначала прочитай целевые файлы и существующие хелперы, только потом правь код.",
+            guardrails: [
+              {
+                text: "Не переписывать архитектуру и не трогать файлы вне текущей задачи без явного запроса",
+                on: true,
+              },
+              {
+                text: "Не добавлять новые зависимости или библиотеки без согласования",
+                on: true,
+              },
+              {
+                text: "Не удалять существующие комментарии, тесты и переменные окружения",
+                on: true,
+              },
+              {
+                text: "Не считать задачу выполненной без запуска проверки/тестов и чтения вывода",
+                on: true,
+              },
+            ],
+            routes: [
+              {
+                topic: "стек, сборка и команды запуска",
+                target: "docs/architecture.md",
+                on: true,
+              },
+              {
+                topic: "база данных, схемы или миграции",
+                target: "docs/database.md",
+                on: true,
+              },
+              {
+                topic: "UI-компоненты и дизайн-токены",
+                target: "docs/ui-guidelines.md",
+                on: true,
+              },
+            ],
+            hygiene: [false, false, false, false, false],
+            verifyChecks: [
+              {
+                text: "Изменения минимальны и не ломают существующие контракты и типы",
+                on: true,
+              },
+              {
+                text: "Линтер, сборка или профильные тесты реально запущены и прошли после последней правки",
+                on: true,
+              },
+              {
+                text: "В отчёте указаны только реально прочитанные файлы, символы и результаты проверок",
+                on: true,
+              },
+            ],
+          },
+
+          empty: {
+            presetId: "empty",
+            env: "projects",
+            projectName: "",
+            roleContext: "",
+            styleRules: "",
+            guardrails: [
+              {
+                text: "Не выдумывать факты, цифры и ссылки — отмечать пробелы явно",
+                on: true,
+              },
+              {
+                text: "Если не хватает данных, сначала уточнить, потом делать",
+                on: true,
+              },
+            ],
+            routes: [],
+            hygiene: [false, false, false, false, false],
+            verifyChecks: [
+              {
+                text: "Факты и цифры сверены с исходными данными",
+                on: true,
+              },
+              {
+                text: "Выполнен нужный формат и структура ответа",
+                on: true,
+              },
+            ],
+          },
+        };
+
+        function clonePreset(id) {
+          return JSON.parse(JSON.stringify(PRESETS[id] || PRESETS.business));
+        }
+
+        function loadState() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return clonePreset("business");
+            const parsed = JSON.parse(raw);
+            return Object.assign(clonePreset("business"), parsed);
+          } catch {
+            return clonePreset("business");
+          }
+        }
+
+        let state = loadState();
+        let activeMode = "constructor";
+        let activeStep = 1;
+        let activePlace = "chatgpt";
+
+        function applyHashFromUrl() {
+          const h = (window.location.hash || "").toLowerCase();
+          if (h === "#ready" || h === "#output") {
+            activeMode = "output";
+            return;
+          }
+          const m = h.match(/^#step-(\d)$/);
+          if (m) {
+            const n = Number(m[1]);
+            if (n >= 1 && n <= 4) {
+              activeMode = "constructor";
+              activeStep = n;
+            }
+          }
+        }
+        applyHashFromUrl();
+
+        function saveState() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch {
+            // ignore storage errors
+          }
+        }
+
+        const $ = (id) => document.getElementById(id);
+
+        function escHtml(str) {
+          return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function autoResizeTextareas() {
+          document.querySelectorAll("textarea.textarea").forEach((el) => {
+            el.style.height = "auto";
+            el.style.height = Math.max(62, el.scrollHeight) + "px";
+          });
+        }
+
+        function buildRootFileText() {
+          const isAgents = state.env === "agents";
+          const title = (state.projectName || "").trim() || "Рабочий харнесс";
+          const role =
+            (state.roleContext || "").trim() ||
+            "[Опиши в 3–5 строках свою роль, проект и главную цель запросов]";
+          const style =
+            (state.styleRules || "").trim() ||
+            "[Опиши в 3–5 строках тон, формат ответа и чего избегать]";
+
+          const activeGuards = (state.guardrails || []).filter((g) => g.on);
+          const guardsText = activeGuards.length
+            ? activeGuards.map((g) => `- ${g.text}`).join("\n")
+            : "- [Добавь 2–3 жёстких запрета, например: не выдумывать цифры]";
+
+          const activeRoutes = (state.routes || []).filter((r) => r.on);
+          const routesText = activeRoutes.length
+            ? activeRoutes
+                .map((r) => `- Если задача про ${r.topic} → опирайся на \`${r.target}\``)
+                .join("\n")
+            : "- [Добавь ссылки на узкие заметки или файлы с деталями]";
+
+          const activeVerify = (state.verifyChecks || []).filter((v) => v.on);
+          const verifyBlock = activeVerify.length
+            ? `\n\n## Финальная сверка перед ответом\n${activeVerify.map((v) => `- [ ] ${v.text}`).join("\n")}`
+            : "";
+
+          if (isAgents) {
+            return `# ${title} — AGENTS.md
+
+## Контекст и задача
+${role}
+
+## Формат работы и стиль
+${style}
+
+## Жёсткие правила
+${guardsText}
+
+## Оглавление (детали по задачам — читай только нужное)
+${routesText}${verifyBlock}`;
+          }
+
+          return `# ${title}
+
+## 1. Кто я и какая задача
+${role}
+
+## 2. Стиль и формат ответа
+${style}
+
+## 3. Жёсткие запреты
+${guardsText}
+
+## 4. Оглавление (детали отдельно, а не здесь)
+${routesText}${verifyBlock}`;
+        }
+
+        function countMetrics(text) {
+          const clean = text.trim();
+          const words = clean ? clean.split(/\s+/).length : 0;
+          const lines = clean ? clean.split(/\r?\n/).length : 0;
+          const tokens = Math.round(words * 1.45);
+          return { words, lines, tokens };
+        }
+
+        function buildVerifyPrompt() {
+          const active = (state.verifyChecks || []).filter((v) => v.on);
+          const list = active.length
+            ? active.map((v, i) => `${i + 1}. ${v.text}`).join("\n")
+            : "1. Факты и цифры сверены с исходными данными\n2. Формат и структура полностью соблюдены";
+          return `Проверь свой предыдущий ответ как строгий редактор. Пройди по каждому пункту и поправь только то, где есть расхождение:
+
+${list}
+
+Если чего-то не хватает во входных данных — не додумывай, а вынеси отдельным списком вопросов.`;
+        }
+
+        function computeStepStatuses() {
+          const step1Done =
+            Boolean((state.roleContext || "").trim()) &&
+            Boolean((state.styleRules || "").trim()) &&
+            (state.guardrails || []).some((g) => g.on);
+          const hygieneDone = (state.hygiene || []).filter(Boolean).length;
+          const step2Done = hygieneDone >= 1;
+          const step3Done = (state.verifyChecks || []).some((v) => v.on);
+          const step4Done = true;
+          const doneCount = [step1Done, step2Done, step3Done, step4Done].filter(
+            Boolean,
+          ).length;
+          return { step1Done, step2Done, step3Done, step4Done, hygieneDone, doneCount };
+        }
+
+        function renderViewChrome(st) {
+          const isOutput = activeMode === "output";
+          $("constructor-view").classList.toggle("is-hidden", isOutput);
+          $("output-view").classList.toggle("is-active", isOutput);
+          $("mode-constructor").classList.toggle("is-active", !isOutput);
+          $("mode-output").classList.toggle("is-active", isOutput);
+          $("mode-constructor").setAttribute("aria-selected", String(!isOutput));
+          $("mode-output").setAttribute("aria-selected", String(isOutput));
+
+          $("progress-fill").style.width = isOutput
+            ? "100%"
+            : `${Math.round((activeStep / 4) * 100)}%`;
+
+          document.querySelectorAll("[data-preset]").forEach((btn) => {
+            btn.classList.toggle(
+              "is-active",
+              btn.getAttribute("data-preset") === state.presetId,
+            );
+          });
+
+          const doneFlags = [st.step1Done, st.step2Done, st.step3Done, false];
+          document.querySelectorAll(".step-tab").forEach((tab) => {
+            const n = Number(tab.getAttribute("data-step"));
+            tab.classList.toggle("is-active", n === activeStep);
+            tab.classList.toggle("is-done", Boolean(doneFlags[n - 1]));
+          });
+
+          document.querySelectorAll(".step-panel").forEach((panel) => {
+            const n = Number(panel.getAttribute("data-panel"));
+            panel.classList.toggle("is-active", n === activeStep);
+          });
+
+          document.querySelectorAll("[data-env]").forEach((btn) => {
+            btn.classList.toggle(
+              "is-active",
+              btn.getAttribute("data-env") === state.env,
+            );
+          });
+          document.querySelectorAll("[data-env-out]").forEach((btn) => {
+            btn.classList.toggle(
+              "is-active",
+              btn.getAttribute("data-env-out") === state.env,
+            );
+          });
+        }
+
+        function renderSizeMeter() {
+          const text = buildRootFileText();
+          const m = countMetrics(text);
+          $("size-words").textContent = `Слов: ${m.words}`;
+          $("size-lines").textContent = `~${m.lines} строк`;
+          $("size-tokens").textContent = `~${m.tokens} токенов`;
+
+          const meter = $("size-meter");
+          const badge = $("size-badge");
+          meter.classList.remove("is-warn", "is-over");
+
+          if (m.words <= 250) {
+            badge.textContent = "Компактно · в норме ✓";
+          } else if (m.words <= 380) {
+            meter.classList.add("is-warn");
+            badge.textContent = "На грани · детали лучше вынести";
+          } else {
+            meter.classList.add("is-over");
+            badge.textContent = "Перегруз · вынеси детали в оглавление ✕";
+          }
+        }
+
+        function renderGuardrails() {
+          const list = $("guardrails-list");
+          list.innerHTML = "";
+          const items = state.guardrails || [];
+          const activeCount = items.filter((g) => g.on).length;
+          $("guardrails-count").textContent = `${activeCount} активных`;
+
+          items.forEach((item, idx) => {
+            const row = document.createElement("div");
+            row.className = `item-row${item.on ? "" : " is-off"}`;
+            row.innerHTML = `
+              <span class="item-row-main" role="button" tabindex="0">
+                <span class="item-mark is-danger">✕</span>
+                <span>${escHtml(item.text)}</span>
+              </span>
+              <button type="button" class="item-del" aria-label="Удалить">&times;</button>
+            `;
+            const toggle = () => {
+              item.on = !item.on;
+              saveState();
+              renderAll();
+            };
+            row.querySelector(".item-row-main").addEventListener("click", toggle);
+            row.querySelector(".item-row-main").addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggle();
+              }
+            });
+            row.querySelector(".item-del").addEventListener("click", () => {
+              state.guardrails.splice(idx, 1);
+              saveState();
+              renderAll();
+            });
+            list.appendChild(row);
+          });
+        }
+
+        function renderRoutes() {
+          const list = $("routes-list");
+          list.innerHTML = "";
+          const items = state.routes || [];
+
+          items.forEach((item, idx) => {
+            const row = document.createElement("div");
+            row.className = `item-row${item.on ? "" : " is-off"}`;
+            row.innerHTML = `
+              <span class="item-row-main" role="button" tabindex="0">
+                <span class="item-mark">→</span>
+                <span class="route-text">
+                  <span>Если про <strong>${escHtml(item.topic)}</strong></span>
+                  <span class="route-arrow">→</span>
+                  <span class="route-target">${escHtml(item.target)}</span>
+                </span>
+              </span>
+              <button type="button" class="item-del" aria-label="Удалить">&times;</button>
+            `;
+            const toggle = () => {
+              item.on = !item.on;
+              saveState();
+              renderAll();
+            };
+            row.querySelector(".item-row-main").addEventListener("click", toggle);
+            row.querySelector(".item-row-main").addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggle();
+              }
+            });
+            row.querySelector(".item-del").addEventListener("click", () => {
+              state.routes.splice(idx, 1);
+              saveState();
+              renderAll();
+            });
+            list.appendChild(row);
+          });
+        }
+
+        function renderHygiene(st) {
+          const list = $("hygiene-list");
+          list.innerHTML = "";
+          HYGIENE_ITEMS.forEach((label, idx) => {
+            const checked = Boolean((state.hygiene || [])[idx]);
+            const row = document.createElement("label");
+            row.className = `check-row${checked ? " is-checked" : ""}`;
+            row.innerHTML = `
+              <input type="checkbox" ${checked ? "checked" : ""} />
+              <span class="check-label">${escHtml(label)}</span>
+            `;
+            row.querySelector("input").addEventListener("change", (e) => {
+              state.hygiene[idx] = e.target.checked;
+              saveState();
+              renderAll();
+            });
+            list.appendChild(row);
+          });
+
+          const counter = $("hygiene-counter");
+          counter.textContent = `${st.hygieneDone} из 5`;
+          counter.classList.toggle("is-gold", st.hygieneDone === 5);
+
+          $("handoff-prompt").textContent = HANDOFF_PROMPT;
+        }
+
+        function renderPlaceGuide() {
+          document.querySelectorAll("[data-place]").forEach((btn) => {
+            btn.classList.toggle(
+              "is-active",
+              btn.getAttribute("data-place") === activePlace,
+            );
+          });
+          const steps = PLACE_GUIDES[activePlace] || PLACE_GUIDES.chatgpt;
+          $("place-card").innerHTML = `<ol>${steps
+            .map((s) => `<li>${escHtml(s)}</li>`)
+            .join("")}</ol>`;
+        }
+
+        function renderVerify() {
+          const list = $("verify-list");
+          list.innerHTML = "";
+          const items = state.verifyChecks || [];
+          const activeCount = items.filter((v) => v.on).length;
+          $("verify-count").textContent = `${activeCount} активных`;
+
+          items.forEach((item, idx) => {
+            const row = document.createElement("div");
+            row.className = `item-row${item.on ? "" : " is-off"}`;
+            row.innerHTML = `
+              <span class="item-row-main" role="button" tabindex="0">
+                <span class="item-mark">✓</span>
+                <span>${escHtml(item.text)}</span>
+              </span>
+              <button type="button" class="item-del" aria-label="Удалить">&times;</button>
+            `;
+            const toggle = () => {
+              item.on = !item.on;
+              saveState();
+              renderAll();
+            };
+            row.querySelector(".item-row-main").addEventListener("click", toggle);
+            row.querySelector(".item-row-main").addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggle();
+              }
+            });
+            row.querySelector(".item-del").addEventListener("click", () => {
+              state.verifyChecks.splice(idx, 1);
+              saveState();
+              renderAll();
+            });
+            list.appendChild(row);
+          });
+
+          $("verify-prompt").textContent = buildVerifyPrompt();
+        }
+
+        function renderDocSheet() {
+          const rootText = buildRootFileText();
+          const m = countMetrics(rootText);
+          const verifyPrompt = buildVerifyPrompt();
+          const envLabel =
+            state.env === "agents"
+              ? "AGENTS.md / CLAUDE.md (Cursor, Claude Code, Codex)"
+              : "Project instructions (ChatGPT / Claude Projects)";
+          const statusTxt =
+            m.words <= 250
+              ? "Компактно · в норме ✓"
+              : m.words <= 380
+                ? "На грани · детали лучше вынести"
+                : "Перегруз · сократи корень ✕";
+
+          $("doc-sheet").innerHTML = `
+            <div class="doc-header">
+              <div class="doc-eyebrow">Готовый файл харнесса · @artemh_ai</div>
+              <h2 class="doc-title">${escHtml((state.projectName || "").trim() || "Простой ИИ-харнесс за 15 минут")}</h2>
+              <div class="doc-meta tabular">
+                <span><strong>Среда:</strong> ${escHtml(envLabel)}</span>
+                <span><strong>Объём:</strong> ${m.words} слов · ~${m.tokens} токенов (${escHtml(statusTxt)})</span>
+              </div>
+            </div>
+
+            <div class="doc-section">
+              <h3>01 · Базовый файл правил (копируй в настройки проекта или AGENTS.md)</h3>
+              <pre class="doc-code">${escHtml(rootText)}</pre>
+            </div>
+
+            <div class="doc-section">
+              <h3>02 · Промпт второго прохода (проверка процессом)</h3>
+              <pre class="doc-code">${escHtml(verifyPrompt)}</pre>
+              <div style="margin-top: 10px" class="no-print">
+                <button type="button" class="btn-ghost" id="doc-copy-verify">
+                  Скопировать промпт сверки
+                </button>
+              </div>
+            </div>
+
+            <div class="doc-section">
+              <h3>03 · 4 правила гигиены и источники из ролика</h3>
+              <ul>
+                <li><strong>Короткий корень + оглавление:</strong> держи базовый файл до 1 страницы (~200–250 слов), детали выноси в отдельные заметки/файлы.</li>
+                <li><strong>Чистка раз в месяц:</strong> удаляй устаревшие пункты, не дописывай новый абзац после каждой ошибки.</li>
+                <li><strong>Новая задача — новый чат:</strong> длинная переписка забивает контекст. Для переноса используй короткую выжимку на 5–7 строк.</li>
+                <li><strong>Исследования (декабрь 2026):</strong> IBM Research CUGA/VAKRA (<code>19% → 52,8%</code>) · Microsoft Research FreeHand (<code>arXiv:2612.02442</code>, быстрее на 17–62% и дешевле на 45–49%).</li>
+              </ul>
+            </div>
+          `;
+
+          const copyVerifyBtn = $("doc-copy-verify");
+          if (copyVerifyBtn) {
+            copyVerifyBtn.addEventListener("click", async () => {
+              const ok = await copySafe(buildVerifyPrompt());
+              showToast(ok ? "Промпт сверки скопирован ✓" : "Не удалось скопировать");
+            });
+          }
+        }
+
+        function syncInputs() {
+          $("project-name").value = state.projectName || "";
+          $("role-context").value = state.roleContext || "";
+          $("style-rules").value = state.styleRules || "";
+        }
+
+        function renderAll() {
+          const st = computeStepStatuses();
+          renderViewChrome(st);
+          renderSizeMeter();
+          renderGuardrails();
+          renderRoutes();
+          renderHygiene(st);
+          renderPlaceGuide();
+          renderVerify();
+          renderDocSheet();
+          autoResizeTextareas();
+        }
+
+        function bindText(id, key) {
+          $(id).addEventListener("input", (e) => {
+            state[key] = e.target.value;
+            saveState();
+            autoResizeTextareas();
+            renderSizeMeter();
+            renderViewChrome(computeStepStatuses());
+            renderDocSheet();
+          });
+        }
+        bindText("project-name", "projectName");
+        bindText("role-context", "roleContext");
+        bindText("style-rules", "styleRules");
+
+        function wireSimpleAdder(inputId, btnId, key) {
+          const add = () => {
+            const inp = $(inputId);
+            const val = inp.value.trim();
+            if (!val) return;
+            state[key].push({ text: val, on: true });
+            inp.value = "";
+            saveState();
+            renderAll();
+          };
+          $(btnId).addEventListener("click", add);
+          $(inputId).addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              add();
+            }
+          });
+        }
+        wireSimpleAdder("guardrail-input", "guardrail-add", "guardrails");
+        wireSimpleAdder("verify-input", "verify-add", "verifyChecks");
+
+        const addRoute = () => {
+          const topicInp = $("route-topic-input");
+          const fileInp = $("route-file-input");
+          const topic = topicInp.value.trim();
+          const target = fileInp.value.trim();
+          if (!topic || !target) return;
+          state.routes.push({ topic, target, on: true });
+          topicInp.value = "";
+          fileInp.value = "";
+          saveState();
+          renderAll();
+        };
+        $("route-add").addEventListener("click", addRoute);
+        $("route-file-input").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            addRoute();
+          }
+        });
+
+        document.querySelectorAll("[data-env], [data-env-out]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.env =
+              btn.getAttribute("data-env") || btn.getAttribute("data-env-out");
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll("[data-place]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activePlace = btn.getAttribute("data-place");
+            renderPlaceGuide();
+          });
+        });
+
+        function goToStep(n) {
+          activeMode = "constructor";
+          activeStep = Math.min(4, Math.max(1, n));
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        document.querySelectorAll(".step-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            goToStep(Number(tab.getAttribute("data-step")));
+          });
+        });
+
+        document.querySelectorAll("[data-goto]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            goToStep(Number(btn.getAttribute("data-goto")));
+          });
+        });
+
+        $("mode-constructor").addEventListener("click", () => {
+          activeMode = "constructor";
+          renderAll();
+        });
+
+        $("mode-output").addEventListener("click", () => {
+          activeMode = "output";
+          renderAll();
+        });
+
+        $("open-output-btn").addEventListener("click", () => {
+          activeMode = "output";
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        $("btn-back-edit").addEventListener("click", () => {
+          activeMode = "constructor";
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        document.querySelectorAll("[data-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state = clonePreset(btn.getAttribute("data-preset"));
+            saveState();
+            syncInputs();
+            renderAll();
+          });
+        });
+
+        window.addEventListener("hashchange", () => {
+          applyHashFromUrl();
+          renderAll();
+        });
+
+        function showInlineToast(id, msg) {
+          const el = $(id);
+          el.textContent = msg;
+          el.classList.add("is-visible");
+          clearTimeout(el._t);
+          el._t = setTimeout(() => el.classList.remove("is-visible"), 2200);
+        }
+
+        function showToast(msg) {
+          const t = $("copy-toast");
+          t.textContent = msg;
+          t.classList.add("is-visible");
+          clearTimeout(showToast._t);
+          showToast._t = setTimeout(() => t.classList.remove("is-visible"), 2400);
+        }
+
+        async function copySafe(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(text);
+              return true;
+            } catch {
+              // fallback
+            }
+          }
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
+          try {
+            ok = document.execCommand("copy");
+          } catch {
+            ok = false;
+          }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        $("copy-handoff-btn").addEventListener("click", async () => {
+          const ok = await copySafe(HANDOFF_PROMPT);
+          showInlineToast(
+            "handoff-toast",
+            ok ? "Скопировано в буфер ✓" : "Скопируйте вручную",
+          );
+        });
+
+        $("copy-verify-btn").addEventListener("click", async () => {
+          const ok = await copySafe(buildVerifyPrompt());
+          showInlineToast(
+            "verify-toast",
+            ok ? "Скопировано в буфер ✓" : "Скопируйте вручную",
+          );
+        });
+
+        $("btn-copy-file").addEventListener("click", async () => {
+          const ok = await copySafe(buildRootFileText());
+          showToast(ok ? "Файл скопирован в буфер ✓" : "Не удалось — скачайте .md");
+        });
+
+        $("btn-download-md").addEventListener("click", () => {
+          const filename =
+            state.env === "agents" ? "AGENTS.md" : "harness-rules.md";
+          const blob = new Blob([buildRootFileText()], {
+            type: "text/markdown;charset=utf-8",
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`Файл ${filename} скачан ✓`);
+        });
+
+        $("btn-print").addEventListener("click", () => window.print());
+
+        $("btn-reset").addEventListener("click", () => {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch {
+            // ignore
+          }
+          state = clonePreset("business");
+          saveState();
+          syncInputs();
+          renderAll();
+          showToast("Сброшено к шаблону ✓");
+        });
+
+        syncInputs();
+        renderAll();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(autoResizeTextareas);
+        }
+        window.addEventListener("load", autoResizeTextareas);
+      })();
+    </script>
+  </body>
+</html>
